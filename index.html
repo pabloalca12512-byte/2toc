@@ -6,6 +6,8 @@
 <meta name="description" content="Vinilo Dorado: reproductor de música estilo tocadiscos elegante negro y dorado. Tu música, en tu navegador." />
 <meta name="theme-color" content="#0b0908" />
 <title>Vinilo Dorado · Tocadiscos</title>
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icon-192.png" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23111114'/%3E%3Ccircle cx='50' cy='50' r='20' fill='%23c9971c'/%3E%3Ccircle cx='50' cy='50' r='4' fill='%23fff3d6'/%3E%3C/svg%3E" />
 <style>
 /* ============================================================
@@ -1621,6 +1623,11 @@ window.addEventListener("keydown",e=>{
   applyVolume();buildEqUI();render();updateNowPlaying();
   loadDemos();
 })();
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
 </script>
 </body>
 </html>
