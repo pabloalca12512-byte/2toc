@@ -1,0 +1,40 @@
+name: Arreglar nombres
+on:
+  push:
+    paths: [".github/workflows/arreglar.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  arreglar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Renombrar archivos
+        run: |
+          shopt -s nullglob
+          rm -f "index.html — Vinilo Dorado v2.html"
+          for f in *ndice*.html index*\(1\).html; do
+            [ "$f" = "index.html" ] && continue
+            rm -f index.html
+            mv "$f" index.html
+          done
+          for f in manifest.web*; do
+            [ "$f" = "manifest.webmanifest" ] && continue
+            mv "$f" manifest.webmanifest
+          done
+          for f in icon-192*.png; do
+            [ "$f" = "icon-192.png" ] && continue
+            rm -f icon-192.png
+            mv "$f" icon-192.png
+          done
+          for f in icon-512*.png; do
+            [ "$f" = "icon-512.png" ] && continue
+            rm -f icon-512.png
+            mv "$f" icon-512.png
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Arreglar nombres de archivos"
+          git push
